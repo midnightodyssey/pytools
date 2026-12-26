@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local mirror of the release CI gates: ruff, mypy, pytest, plus a UTF-8 check.
+# Local mirror of the CI gates: ruff, mypy, pytest, plus a UTF-8 check.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [ -n "${PYTHON:-}" ]; then
