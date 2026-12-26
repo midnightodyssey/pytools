@@ -1,11 +1,17 @@
-# Release-only CI: no Actions on PRs (owner policy). Local gate: scripts/check.sh
+# Runs on PRs to main so their checks can be required, and on published releases.
+# Local mirror: scripts/check.sh
 name: ci
-
+ 
 on:
+  pull_request:
+    branches: [main]
   release:
     types: [published]
   workflow_dispatch:
-
+ 
+permissions:
+  contents: read
+ 
 jobs:
   gates:
     runs-on: ubuntu-latest
@@ -23,3 +29,4 @@ jobs:
       - run: ruff format --check src tests
       - run: mypy
       - run: pytest -q
+ 
