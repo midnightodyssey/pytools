@@ -257,7 +257,9 @@ class KillSwitch:
             note = ""
             # Re-check the real file instead of trusting status(): status() fails closed
             # and would claim "still armed" even when the state is merely unknown.
-            if self._path.is_file():
+            # Not Path.is_file(): before 3.14 it raises PermissionError, which would
+            # escape in place of KillSwitchError.
+            if os.path.isfile(self._path):
                 note = "; the kill switch is still armed but its reason was not updated"
             raise KillSwitchError(
                 self._path, f"could not arm kill switch: {exc}{note}", remedy=_REMEDY_PERMISSIONS

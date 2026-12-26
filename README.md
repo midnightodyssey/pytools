@@ -81,10 +81,10 @@ Semver tags (`vX.Y.Z`). Consumers pin an exact tag, never a branch.
 
 ```
 pip install -e ".[dev]"
-scripts/check.sh   # ruff, mypy (strict), pytest — same gates as release CI
+scripts/check.sh   # ruff, mypy (strict), pytest — same gates as CI
 ```
 
 Live tests that hit real network services are skipped by default; run them with
 `PYTOOLS_LIVE=1 pytest -m live`.
 
-CI runs only on published releases and manual dispatch, not on PRs.
+CI runs on PRs to `main`, on published releases and on manual dispatch.
