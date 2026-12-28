@@ -24,11 +24,12 @@ Requires Python >= 3.12. CI tests 3.12 and 3.14.
   - `pytools.money.click.DECIMAL` / `DecimalParamType` — click option type (`pytools[click]`).
 - `pytools.errors` — `AppError`, `ConfigError`, and the `wrap_errors` context manager
   (wrap and re-raise as a typed error `from exc`).
-- `pytools.logging` — `configure_logging(app_name, ...)`: rotating file handler plus console,
-  house format, never blocks startup.
+- `pytools.logging` — `configure_logging(app_name, ...)`: console handler, plus a rotating file handler
+  when `log_dir` is given or `LOCALAPPDATA` is set (otherwise returns `None`, no file); house
+  format, never blocks startup.
 - `pytools.http` (`pytools[http]`) — httpx `RetryTransport` / `AsyncRetryTransport`:
   exponential backoff with full jitter on 429 and transient 5xx, honouring `Retry-After`
-  (capped by `RetryPolicy.max_retry_after`), plus `RateLimiter` / `AsyncRateLimiter` and
+  (above `RetryPolicy.max_retry_after`, no retry is made), plus `RateLimiter` / `AsyncRateLimiter` and
   typed `HttpError`s. 5xx and ambiguous transport failures are retried **only for idempotent
   methods** unless `RetryPolicy(retry_non_idempotent=True)`, so by default a POST is
   re-sent only when the server cannot have processed it (429, or the connection was never
@@ -81,7 +82,7 @@ Semver tags (`vX.Y.Z`). Consumers pin an exact tag, never a branch.
 
 ```
 pip install -e ".[dev]"
-scripts/check.sh   # ruff, mypy (strict), pytest — same gates as CI
+scripts/check.sh   # ruff, mypy (strict), UTF-8 check, pytest: CI's gates, plus the UTF-8 check and linting of scripts/
 ```
 
 Live tests that hit real network services are skipped by default; run them with
