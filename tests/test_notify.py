@@ -421,7 +421,10 @@ def test_real_opener_does_not_follow_redirects(monkeypatch: pytest.MonkeyPatch) 
     monkeypatch.setenv("no_proxy", "127.0.0.1")
     _RedirectServer.hits = []
     server = HTTPServer(("127.0.0.1", 0), _RedirectServer)
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    # A short poll: shutdown() waits for the next one.
+    thread = threading.Thread(
+        target=server.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True
+    )
     thread.start()
     try:
         notifier = SlackWebhookNotifier(URL)
